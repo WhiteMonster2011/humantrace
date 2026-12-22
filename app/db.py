@@ -8,3 +8,6 @@ def connect(path=None):
 
 def init_db(path=None):
  c=connect(path); c.executescript(SCHEMA); c.commit(); c.close()
+
+def get_document(i,path=None):
+ c=connect(path); r=c.execute('SELECT * FROM documents WHERE id=?',(i,)).fetchone(); c.close(); return r
