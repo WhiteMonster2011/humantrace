@@ -32,3 +32,6 @@ def issue_cert(client): return client.post('/api/certificates/issue',json=payloa
 
 def test_cert_and_verify(client):
     cid=issue_cert(client); assert client.get('/cert/'+cid).status_code == 200; assert client.get('/api/v1/certificates/'+cid+'/verify').json['integrity']
+
+def test_compare(client):
+    cid=issue_cert(client); assert client.post('/api/v1/certificates/'+cid+'/compare',json={'text':'hello world'}).json['match']
