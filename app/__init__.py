@@ -79,4 +79,12 @@ def create_app(test_config=None):
   if not r:return jsonify(error='not_found'),404
   if r['status']=='REVOKED':return jsonify(error='revoked'),410
   text=request.get_json(force=True).get('text',''); sim,delta=similarity(text,r['final_text'] or ''); return jsonify(match=sha256_text(text)==r['text_sha256'],similarity=sim,delta_chars=delta,text_sha256=sha256_text(text))
+
+ @app.route('/api/v1/certificates/<cert_id>/export')
+ def export(cert_id):
+  r=get_certificate(cert_id,app.config['DB_PATH']);
+  if not r: abort(404)
+  out={'cert_id':cert_id,'status':r['status'],'created_at':r['created_at'],'privacy_mode':r['privacy_mode'],'text_sha256':r['text_sha256'],'total_score':r['total_score'],'verdict_code':r['verdict_code'],'breakdown':json.loads(r['breakdown_json']),'flags':json.loads(r['flags_json']),'metrics':json.loads(r['metrics_json']),'disclaimer':'Сертификат подтверждает процесс создания в редакторе и не является судебной экспертизой.'}
+  if r['privacy_mode']!='hash_only':out['final_text']=r['final_text']
+  resp=make_response(json.dumps(out,ensure_ascii=False,indent=2)); resp.headers['Content-Type']='application/json'; resp.headers['Content-Disposition']=f'attachment; filename={cert_id}_proof.json'; return resp
  return app
