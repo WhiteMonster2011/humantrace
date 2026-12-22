@@ -15,3 +15,5 @@ def csrf(client):
     return {'X-CSRF-Token':'token'}
 
 def test_home(client): assert client.get('/').status_code == 200
+
+def test_editor(client): assert client.get('/editor').status_code == 200
