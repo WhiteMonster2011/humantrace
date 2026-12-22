@@ -5,3 +5,6 @@ CREATE TABLE IF NOT EXISTS certificates(cert_id TEXT PRIMARY KEY,document_id TEX
 
 def connect(path=None):
  c=sqlite3.connect(str(path or DB_PATH)); c.row_factory=sqlite3.Row; c.execute('PRAGMA foreign_keys=ON'); return c
+
+def init_db(path=None):
+ c=connect(path); c.executescript(SCHEMA); c.commit(); c.close()
