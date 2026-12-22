@@ -29,4 +29,7 @@ def create_app(test_config=None):
 
  @app.route('/privacy')
  def privacy(): return render_template('privacy.html')
+
+ @app.route('/editor')
+ def editor(): return render_template('editor.html',doc=None)
  return app
