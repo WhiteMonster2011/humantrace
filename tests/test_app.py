@@ -35,3 +35,6 @@ def test_cert_and_verify(client):
 
 def test_compare(client):
     cid=issue_cert(client); assert client.post('/api/v1/certificates/'+cid+'/compare',json={'text':'hello world'}).json['match']
+
+def test_export(client):
+    cid=issue_cert(client); assert client.get('/api/v1/certificates/'+cid+'/export').status_code == 200
