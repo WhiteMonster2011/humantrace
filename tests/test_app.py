@@ -13,3 +13,5 @@ def payload(mode='full', consent=True): return {'title':'T','author':'A','privac
 def csrf(client):
     with client.session_transaction() as s: s['csrf']='token'
     return {'X-CSRF-Token':'token'}
+
+def test_home(client): assert client.get('/').status_code == 200
