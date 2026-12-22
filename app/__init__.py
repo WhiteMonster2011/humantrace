@@ -9,4 +9,10 @@ def create_app(test_config=None):
  app=Flask(__name__,template_folder='templates',static_folder='static'); app.secret_key=secrets.token_hex(16); app.config.update(DB_PATH=str(DB_PATH),SIGNING_KEY=load_key())
  if test_config: app.config.update(test_config)
  init_db(app.config['DB_PATH'])
+
+ @app.before_request
+ def csrf():
+  if request.method in ('POST','PUT','DELETE') and request.path.startswith('/api/') and not request.path.startswith('/api/v1/'):
+   token=request.headers.get('X-CSRF-Token') or request.form.get('csrf')
+   if not token or token!=session.get('csrf'): abort(403)
  return app
