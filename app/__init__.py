@@ -26,4 +26,7 @@ def create_app(test_config=None):
 
  @app.route('/')
  def index(): return render_template('index.html',certificates=list_certificates(app.config['DB_PATH']),documents=list_documents(app.config['DB_PATH']))
+
+ @app.route('/privacy')
+ def privacy(): return render_template('privacy.html')
  return app
