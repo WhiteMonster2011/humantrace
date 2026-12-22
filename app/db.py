@@ -17,3 +17,6 @@ def get_certificate(i,path=None):
 
 def list_certificates(path=None):
  c=connect(path); r=c.execute('SELECT * FROM certificates ORDER BY created_at DESC').fetchall(); c.close(); return r
+
+def list_documents(path=None):
+ c=connect(path); r=c.execute('SELECT * FROM documents ORDER BY updated_at DESC').fetchall(); c.close(); return r
