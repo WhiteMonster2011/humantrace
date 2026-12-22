@@ -21,3 +21,5 @@ def test_burst(): assert 'danger' in [x['level'] for x in evaluate_telemetry({'t
 def test_normalize_crlf(): assert normalize_text('a\r\nb\r') == 'a\nb\n'
 
 def test_normalize_trailing(): assert normalize_text('a  \nb') == 'a\nb'
+
+def test_hash_stable(): assert sha256_text('a\r\n') == sha256_text('a\n')
