@@ -41,4 +41,7 @@ def create_app(test_config=None):
   d=request.get_json(force=True); 
   if not d.get('consent_accepted'): return jsonify(error='consent_required'),400
   did=d.get('id') or 'DOC-'+secrets.token_hex(4).upper(); now=datetime.datetime.utcnow().isoformat(); c=connect(app.config['DB_PATH']); c.execute('INSERT OR REPLACE INTO documents VALUES (?,?,?,?,?,?,?,?,?,?)',(did,d.get('title','Без названия'),d.get('author','Аноним'),d.get('category','Академическая работа'),d.get('context',''),d.get('privacy_mode','full'),d.get('content',''),json.dumps(d.get('telemetry',{}),ensure_ascii=False),now,1)); c.commit(); c.close(); return jsonify(id=did)
+
+ @app.route('/api/score/preview',methods=['POST'])
+ def preview(): return jsonify(evaluate_telemetry(request.get_json(force=True).get('telemetry',{})))
  return app
