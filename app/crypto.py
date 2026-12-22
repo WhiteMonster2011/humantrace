@@ -9,3 +9,5 @@ def canonical_json(obj): return json.dumps(obj or {},ensure_ascii=False,sort_key
 def telemetry_hash(t): return hashlib.sha256(canonical_json(t).encode()).hexdigest()
 
 def sign(key,cert_id,created,text_hash,t_hash,total): return hmac.new(key,f'{cert_id}|{created}|{text_hash}|{t_hash}|{total}'.encode(),hashlib.sha256).hexdigest()
+
+def verify_signature(key,row): return hmac.compare_digest(sign(key,row['cert_id'],row['created_at'],row['text_sha256'],row['telemetry_sha256'],row['total_score']),row['signature'])
