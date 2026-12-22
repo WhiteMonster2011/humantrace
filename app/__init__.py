@@ -15,4 +15,8 @@ def create_app(test_config=None):
   if request.method in ('POST','PUT','DELETE') and request.path.startswith('/api/') and not request.path.startswith('/api/v1/'):
    token=request.headers.get('X-CSRF-Token') or request.form.get('csrf')
    if not token or token!=session.get('csrf'): abort(403)
+
+ @app.after_request
+ def headers(r):
+  r.headers['X-Content-Type-Options']='nosniff'; r.headers['X-Frame-Options']='SAMEORIGIN'; r.headers['Referrer-Policy']='strict-origin-when-cross-origin'; r.headers['Content-Security-Policy']="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"; return r
  return app
