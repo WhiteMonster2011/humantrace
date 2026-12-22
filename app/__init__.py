@@ -19,4 +19,8 @@ def create_app(test_config=None):
  @app.after_request
  def headers(r):
   r.headers['X-Content-Type-Options']='nosniff'; r.headers['X-Frame-Options']='SAMEORIGIN'; r.headers['Referrer-Policy']='strict-origin-when-cross-origin'; r.headers['Content-Security-Policy']="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"; return r
+
+ @app.context_processor
+ def ctx():
+  session.setdefault('csrf',secrets.token_urlsafe(24)); return {'csrf_token':session['csrf']}
  return app
