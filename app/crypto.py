@@ -5,3 +5,5 @@ def normalize_text(text): return re.sub(r'[ \t]+$','', (text or '').replace('\r\
 def sha256_text(text): return hashlib.sha256(normalize_text(text).encode()).hexdigest()
 
 def canonical_json(obj): return json.dumps(obj or {},ensure_ascii=False,sort_keys=True,separators=(',',':'))
+
+def telemetry_hash(t): return hashlib.sha256(canonical_json(t).encode()).hexdigest()
