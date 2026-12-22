@@ -17,3 +17,5 @@ def test_cjk(): assert evaluate_telemetry({'ime_chars':500,'ime_sessions':5,'act
 def test_small_paste(): assert evaluate_telemetry({'typed_chars':500,'pasted_chars':50,'small_pastes':1,'active_seconds':200})['total_score'] > 40
 
 def test_burst(): assert 'danger' in [x['level'] for x in evaluate_telemetry({'typed_chars':100,'burst_anomalies':2})['flags']]
+
+def test_normalize_crlf(): assert normalize_text('a\r\nb\r') == 'a\nb\n'
