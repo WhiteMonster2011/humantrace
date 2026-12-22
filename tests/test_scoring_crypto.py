@@ -23,3 +23,5 @@ def test_normalize_crlf(): assert normalize_text('a\r\nb\r') == 'a\nb\n'
 def test_normalize_trailing(): assert normalize_text('a  \nb') == 'a\nb'
 
 def test_hash_stable(): assert sha256_text('a\r\n') == sha256_text('a\n')
+
+def test_similarity(): assert similarity('abc','abc')[0] == 100
