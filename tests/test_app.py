@@ -9,3 +9,7 @@ def app(tmp_path): return create_app({'TESTING':True,'DB_PATH':str(tmp_path/'t.d
 def client(app): return app.test_client()
 
 def payload(mode='full', consent=True): return {'title':'T','author':'A','privacy_mode':mode,'content':'hello world','telemetry':{'typed_chars':11,'intervals':[100,300,200],'active_seconds':10,'snapshots':[{'text':'hello'}]},'consent_accepted':consent}
+
+def csrf(client):
+    with client.session_transaction() as s: s['csrf']='token'
+    return {'X-CSRF-Token':'token'}
