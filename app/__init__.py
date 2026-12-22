@@ -72,4 +72,11 @@ def create_app(test_config=None):
   r=get_certificate(cert_id,app.config['DB_PATH']);
   if not r: return jsonify(error='not_found'),404
   return jsonify(cert_id=cert_id,status=r['status'],integrity=verify_signature(app.config['SIGNING_KEY'],r),total_score=r['total_score'],verdict_code=r['verdict_code'],text_sha256=r['text_sha256'],breakdown=json.loads(r['breakdown_json']),flags=json.loads(r['flags_json']),metrics=json.loads(r['metrics_json']))
+
+ @app.route('/api/v1/certificates/<cert_id>/compare',methods=['POST'])
+ def compare(cert_id):
+  r=get_certificate(cert_id,app.config['DB_PATH']);
+  if not r:return jsonify(error='not_found'),404
+  if r['status']=='REVOKED':return jsonify(error='revoked'),410
+  text=request.get_json(force=True).get('text',''); sim,delta=similarity(text,r['final_text'] or ''); return jsonify(match=sha256_text(text)==r['text_sha256'],similarity=sim,delta_chars=delta,text_sha256=sha256_text(text))
  return app
