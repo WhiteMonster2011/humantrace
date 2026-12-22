@@ -52,4 +52,11 @@ def create_app(test_config=None):
   t=d.get('telemetry',{}); ev=evaluate_telemetry(t); cid='HT-'+secrets.token_hex(3).upper(); created=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00','Z'); mode=d.get('privacy_mode','full'); text=d.get('content',''); th=sha256_text(text); tj=canonical_json(t); telh=telemetry_hash(t); final=text if mode!='hash_only' else None; snaps=json.dumps(t.get('snapshots')) if mode=='full' else None; timeline=json.dumps(t.get('timeline')) if mode=='full' else None; sig=sign(app.config['SIGNING_KEY'],cid,created,th,telh,ev['total_score']); did=d.get('document_id'); c=connect(app.config['DB_PATH']); c.execute('INSERT INTO certificates VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(cid,did,created,d.get('title','Без названия'),d.get('author','Аноним'),d.get('category','Академическая работа'),d.get('context',''),mode,final,th,tj,telh,snaps,timeline,ev['total_score'],ev['verdict_code'],json.dumps(ev['breakdown'],ensure_ascii=False),json.dumps(ev['flags'],ensure_ascii=False),json.dumps(ev['metrics'],ensure_ascii=False),sig,'ACTIVE')); 
   if mode=='hash_only' and did: c.execute('DELETE FROM documents WHERE id=?',(did,))
   c.commit(); c.close(); return jsonify(cert_id=cid,url=url_for('certificate',cert_id=cid,_external=False),**ev)
+
+ @app.route('/cert/<cert_id>')
+ def certificate(cert_id):
+  row=get_certificate(cert_id,app.config['DB_PATH']);
+  if not row: abort(404)
+  valid=row['status']=='ACTIVE' and verify_signature(app.config['SIGNING_KEY'],row)
+  return render_template('certificate.html',cert=row,valid=valid,breakdown=json.loads(row['breakdown_json']),flags=json.loads(row['flags_json']),metrics=json.loads(row['metrics_json']))
  return app
