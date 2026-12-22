@@ -29,3 +29,6 @@ def test_save_requires_consent(client): assert client.post('/api/documents/save'
 def test_save_csrf(client): assert client.post('/api/documents/save',json=payload()).status_code == 403
 
 def issue_cert(client): return client.post('/api/certificates/issue',json=payload(),headers=csrf(client)).get_json()['cert_id']
+
+def test_cert_and_verify(client):
+    cid=issue_cert(client); assert client.get('/cert/'+cid).status_code == 200; assert client.get('/api/v1/certificates/'+cid+'/verify').json['integrity']
