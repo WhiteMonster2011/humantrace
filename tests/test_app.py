@@ -21,3 +21,5 @@ def test_editor(client): assert client.get('/editor').status_code == 200
 def test_privacy(client): assert client.get('/privacy').status_code == 200
 
 def test_404(client): assert client.get('/missing').status_code == 404
+
+def test_headers(client): assert client.get('/').headers['X-Content-Type-Options'] == 'nosniff'
