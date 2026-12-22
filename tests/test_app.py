@@ -38,3 +38,7 @@ def test_compare(client):
 
 def test_export(client):
     cid=issue_cert(client); assert client.get('/api/v1/certificates/'+cid+'/export').status_code == 200
+
+@pytest.mark.parametrize('mode',['full','metrics_only','hash_only'])
+def test_modes(client,mode):
+    cid=client.post('/api/certificates/issue',json=payload(mode),headers=csrf(client)).get_json()['cert_id']; r=get_certificate(cid,client.application.config['DB_PATH']); assert (r['final_text'] is None) == (mode=='hash_only')
