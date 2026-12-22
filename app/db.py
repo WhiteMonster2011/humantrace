@@ -14,3 +14,6 @@ def get_document(i,path=None):
 
 def get_certificate(i,path=None):
  c=connect(path); r=c.execute('SELECT * FROM certificates WHERE cert_id=?',(i,)).fetchone(); c.close(); return r
+
+def list_certificates(path=None):
+ c=connect(path); r=c.execute('SELECT * FROM certificates ORDER BY created_at DESC').fetchall(); c.close(); return r
