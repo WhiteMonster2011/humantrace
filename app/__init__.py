@@ -23,4 +23,7 @@ def create_app(test_config=None):
  @app.context_processor
  def ctx():
   session.setdefault('csrf',secrets.token_urlsafe(24)); return {'csrf_token':session['csrf']}
+
+ @app.route('/')
+ def index(): return render_template('index.html',certificates=list_certificates(app.config['DB_PATH']),documents=list_documents(app.config['DB_PATH']))
  return app
