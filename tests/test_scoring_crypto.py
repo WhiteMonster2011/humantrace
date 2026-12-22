@@ -13,3 +13,5 @@ def test_profiles(t): assert 0 <= evaluate_telemetry(t)['total_score'] <= 100
 def test_bot_cap(): assert evaluate_telemetry({'typed_chars':400,'intervals':[110]*30,'is_monotonic_bot':True})['total_score'] < 40
 
 def test_cjk(): assert evaluate_telemetry({'ime_chars':500,'ime_sessions':5,'active_seconds':600})['metrics']['manual_chars'] == 500
+
+def test_small_paste(): assert evaluate_telemetry({'typed_chars':500,'pasted_chars':50,'small_pastes':1,'active_seconds':200})['total_score'] > 40
