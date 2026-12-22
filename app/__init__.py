@@ -59,4 +59,7 @@ def create_app(test_config=None):
   if not row: abort(404)
   valid=row['status']=='ACTIVE' and verify_signature(app.config['SIGNING_KEY'],row)
   return render_template('certificate.html',cert=row,valid=valid,breakdown=json.loads(row['breakdown_json']),flags=json.loads(row['flags_json']),metrics=json.loads(row['metrics_json']))
+
+ @app.route('/verify',methods=['GET','POST'])
+ def verify(): return redirect(url_for('certificate',cert_id=request.values.get('cert_id'))) if request.values.get('cert_id') else render_template('index.html',certificates=list_certificates(app.config['DB_PATH']),documents=[])
  return app
