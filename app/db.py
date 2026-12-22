@@ -11,3 +11,6 @@ def init_db(path=None):
 
 def get_document(i,path=None):
  c=connect(path); r=c.execute('SELECT * FROM documents WHERE id=?',(i,)).fetchone(); c.close(); return r
+
+def get_certificate(i,path=None):
+ c=connect(path); r=c.execute('SELECT * FROM certificates WHERE cert_id=?',(i,)).fetchone(); c.close(); return r
