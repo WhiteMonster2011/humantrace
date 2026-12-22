@@ -42,3 +42,6 @@ def test_export(client):
 @pytest.mark.parametrize('mode',['full','metrics_only','hash_only'])
 def test_modes(client,mode):
     cid=client.post('/api/certificates/issue',json=payload(mode),headers=csrf(client)).get_json()['cert_id']; r=get_certificate(cid,client.application.config['DB_PATH']); assert (r['final_text'] is None) == (mode=='hash_only')
+
+def test_revoke(client):
+    cid=issue_cert(client); assert client.post('/api/certificates/'+cid+'/revoke',headers=csrf(client)).json['ok']; assert get_certificate(cid,client.application.config['DB_PATH'])['status']=='REVOKED'
