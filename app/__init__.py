@@ -32,4 +32,7 @@ def create_app(test_config=None):
 
  @app.route('/editor')
  def editor(): return render_template('editor.html',doc=None)
+
+ @app.route('/editor/<doc_id>')
+ def edit(doc_id): return render_template('editor.html',doc=get_document(doc_id,app.config['DB_PATH']))
  return app
