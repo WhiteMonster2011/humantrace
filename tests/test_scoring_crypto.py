@@ -19,3 +19,5 @@ def test_small_paste(): assert evaluate_telemetry({'typed_chars':500,'pasted_cha
 def test_burst(): assert 'danger' in [x['level'] for x in evaluate_telemetry({'typed_chars':100,'burst_anomalies':2})['flags']]
 
 def test_normalize_crlf(): assert normalize_text('a\r\nb\r') == 'a\nb\n'
+
+def test_normalize_trailing(): assert normalize_text('a  \nb') == 'a\nb'
