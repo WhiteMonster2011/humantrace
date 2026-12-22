@@ -62,4 +62,8 @@ def create_app(test_config=None):
 
  @app.route('/verify',methods=['GET','POST'])
  def verify(): return redirect(url_for('certificate',cert_id=request.values.get('cert_id'))) if request.values.get('cert_id') else render_template('index.html',certificates=list_certificates(app.config['DB_PATH']),documents=[])
+
+ @app.route('/api/certificates/<cert_id>/revoke',methods=['POST'])
+ def revoke(cert_id):
+  c=connect(app.config['DB_PATH']); c.execute("UPDATE certificates SET status='REVOKED',final_text=NULL,telemetry_json=NULL,snapshots_json=NULL,timeline_json=NULL WHERE cert_id=?",(cert_id,)); c.execute('DELETE FROM documents WHERE id=(SELECT document_id FROM certificates WHERE cert_id=?)',(cert_id,)); c.commit(); c.close(); return jsonify(ok=True)
  return app
