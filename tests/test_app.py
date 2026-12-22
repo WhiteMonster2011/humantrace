@@ -27,3 +27,5 @@ def test_headers(client): assert client.get('/').headers['X-Content-Type-Options
 def test_save_requires_consent(client): assert client.post('/api/documents/save',json=payload(consent=False),headers=csrf(client)).status_code == 400
 
 def test_save_csrf(client): assert client.post('/api/documents/save',json=payload()).status_code == 403
+
+def issue_cert(client): return client.post('/api/certificates/issue',json=payload(),headers=csrf(client)).get_json()['cert_id']
