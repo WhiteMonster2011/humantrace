@@ -45,3 +45,6 @@ def test_modes(client,mode):
 
 def test_revoke(client):
     cid=issue_cert(client); assert client.post('/api/certificates/'+cid+'/revoke',headers=csrf(client)).json['ok']; assert get_certificate(cid,client.application.config['DB_PATH'])['status']=='REVOKED'
+
+def test_compare_revoked(client):
+    cid=issue_cert(client); client.post('/api/certificates/'+cid+'/revoke',headers=csrf(client)); assert client.post('/api/v1/certificates/'+cid+'/compare',json={'text':'x'}).status_code == 410
