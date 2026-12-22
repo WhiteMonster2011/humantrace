@@ -9,3 +9,5 @@ from app.crypto import normalize_text, sha256_text, similarity
  {'typed_chars':100,'pasted_chars':900,'critical_pastes':2,'burst_anomalies':2,'active_seconds':20},
  {'typed_chars':400,'intervals':[110]*30,'is_monotonic_bot':True,'active_seconds':80}])
 def test_profiles(t): assert 0 <= evaluate_telemetry(t)['total_score'] <= 100
+
+def test_bot_cap(): assert evaluate_telemetry({'typed_chars':400,'intervals':[110]*30,'is_monotonic_bot':True})['total_score'] < 40
